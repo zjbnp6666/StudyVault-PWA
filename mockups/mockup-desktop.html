@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>StudyVault PWA · 桌面版样式草图</title>
+<style>
+@font-face{
+  font-family:"ArkPixelLatin";
+  src:url("fonts/ark-pixel-12px-latin.woff2") format("woff2");
+  font-display:block;
+  unicode-range:U+0000-00FF;
+}
+@font-face{
+  font-family:"ArkPixel";
+  src:url("fonts/ark-pixel-12px-zh_hans.woff2") format("woff2");
+  font-display:block;
+}
+:root, body.theme-dark{
+  --page:#121212; --bg:#1b1b1b; --card:#232322;
+  --fg:#f2f2f2; --muted:#9a948a;
+  --line:#e8e4dc; --line2:#34322e; --panel:#202020;
+  --accent:#ff6a00; --accent-ink:#141414;
+}
+body.theme-light{
+  --page:#e9e4d7; --bg:#f5f2e9; --card:#fffdf6;
+  --fg:#111111; --muted:#6d675c;
+  --line:#111111; --line2:#d8d2c3; --panel:#efeadd;
+  --accent:#ff5a00; --accent-ink:#111111;
+}
+body.theme-blocky{
+  --page:#dcdcdc; --bg:#f2f2f2; --card:#ffffff;
+  --fg:#0a0a0a; --muted:#5c5c5c;
+  --line:#0a0a0a; --line2:#d4d4d4; --panel:var(--accent);
+  --accent:#ff5a00; --accent-ink:#111111;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--page);}
+body{
+  font-family:"ArkPixelLatin","ArkPixel","SimSun",monospace;
+  color:var(--fg);
+  padding:28px;
+  -webkit-font-smoothing:none;font-smooth:never;image-rendering:pixelated;
+}
+.label{font-size:12px;color:var(--muted);letter-spacing:2px;margin-bottom:10px;}
+.app{
+  width:1384px;height:824px;border:1px solid var(--line2);background:var(--bg);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.titlebar{
+  flex:0 0 34px;border-bottom:1px solid var(--line2);display:flex;align-items:center;
+  gap:12px;padding:0 12px;font-size:12px;color:var(--muted);
+}
+.titlebar .dots{display:flex;gap:6px;}
+.titlebar .dots i{width:10px;height:10px;border:1px solid var(--line2);display:block;}
+.titlebar .url{flex:1;text-align:center;border:1px solid var(--line2);padding:2px 10px;color:var(--muted);}
+.main{flex:1;display:flex;min-height:0;}
+.side{
+  flex:0 0 220px;background:var(--panel);padding:18px 14px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.brand{font-size:22px;line-height:1.1;letter-spacing:1px;margin-bottom:16px;}
+.brand small{display:block;font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:4px;}
+.nav{display:flex;flex-direction:column;gap:4px;}
+.nav a{
+  text-decoration:none;color:var(--fg);font-size:14px;padding:8px 10px;
+  border:1px solid transparent;display:flex;justify-content:space-between;letter-spacing:1px;
+}
+.nav a.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+.nav a span.m{font-size:12px;color:var(--muted);}
+.nav a.on span.m{color:var(--accent-ink);}
+.side-foot{margin-top:auto;border-top:1px solid var(--line2);padding-top:12px;font-size:12px;color:var(--muted);line-height:1.9;}
+.content{flex:1;display:flex;flex-direction:column;min-width:0;}
+.top{
+  flex:0 0 60px;border-bottom:1px solid var(--line2);display:flex;align-items:center;
+  gap:14px;padding:0 18px;
+}
+.top .h{font-size:20px;letter-spacing:1px;}
+.top .h small{font-size:12px;color:var(--muted);margin-left:8px;}
+.top .search{
+  flex:1;max-width:420px;border:1px solid var(--line2);padding:7px 10px;
+  font-size:12px;color:var(--muted);background:var(--card);
+}
+.btn{
+  display:inline-block;border:1px solid var(--line2);padding:5px 10px;font-size:12px;
+  color:var(--fg);background:transparent;letter-spacing:1px;
+}
+.btn.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+.grid{
+  flex:1;display:grid;grid-template-columns:1.05fr 1.25fr .95fr;gap:16px;
+  padding:16px 18px;min-height:0;
+}
+.col{display:flex;flex-direction:column;gap:12px;min-height:0;}
+.sec-h{
+  font-size:12px;letter-spacing:2px;background:var(--fg);color:var(--bg);
+  display:inline-block;padding:3px 6px;align-self:flex-start;
+}
+.sec-h.ghost{background:transparent;color:var(--muted);border:none;padding-left:0;}
+.sec-h.acc{background:var(--accent);color:var(--accent-ink);}
+.card{background:var(--card);padding:10px 12px;}
+.card.soft{}
+.card .t{font-size:14px;line-height:1.6;margin-bottom:5px;}
+.card .m{font-size:12px;color:var(--muted);line-height:1.6;}
+.row{display:flex;gap:10px;}
+.row>*{flex:1;}
+.big-num{font-size:34px;line-height:1;color:var(--accent);margin-bottom:4px;}
+.kv{font-size:12px;color:var(--muted);letter-spacing:1px;}
+.task{background:var(--card);padding:9px 10px;margin-bottom:8px;}
+.task .top{display:flex;justify-content:space-between;margin-bottom:4px;}
+.task .id{font-size:14px;}
+.task .st{font-size:12px;border:1px solid var(--accent);color:var(--accent);padding:1px 5px;}
+.task .st.run{border-color:var(--line2);color:var(--muted);}
+.task .st.merged{background:var(--fg);color:var(--bg);border-color:var(--fg);}
+.task .tk{font-size:13px;line-height:1.5;}
+.task .rp{font-size:12px;color:var(--muted);margin-top:3px;}
+.li{
+  border-bottom:1px solid var(--line2);padding:9px 2px;display:flex;
+  justify-content:space-between;align-items:center;font-size:13px;
+}
+.li .lm{font-size:12px;color:var(--muted);}
+.li .ar{color:var(--accent);}
+.bar{
+  flex:0 0 32px;border-top:1px solid var(--line2);display:flex;
+  align-items:center;justify-content:space-between;padding:0 14px;
+  font-size:12px;color:var(--muted);
+}
+body.theme-blocky .side{background:var(--accent);border-right-color:var(--line);}
+body.theme-blocky .brand, body.theme-blocky .brand small{color:var(--accent-ink);}
+body.theme-blocky .nav a{color:var(--accent-ink);}
+body.theme-blocky .nav a.on{background:var(--fg);color:var(--accent);}
+body.theme-blocky .nav a span.m{color:rgba(0,0,0,.55);}
+body.theme-blocky .side-foot{color:color-mix(in srgb, var(--accent-ink) 70%, transparent);border-top-color:rgba(0,0,0,.25);}
+body.theme-blocky .titlebar{background:var(--accent);color:var(--accent-ink);}
+body.theme-blocky .titlebar .url{border-color:rgba(0,0,0,.3);color:var(--accent-ink);}
+body.theme-blocky .titlebar .dots i{border-color:var(--accent-ink);}
+</style>
+</head>
+<body class="theme-dark">
+<script>
+  var t = new URLSearchParams(location.search).get("theme");
+  if (t) { document.body.className = "theme-" + t; }
+</script>
+<div class="label">DESKTOP / 1440 宽 · 响应式（窄屏自动变手机五 Tab）</div>
+<div class="app">
+  <div class="titlebar">
+    <div class="dots"><i></i><i></i><i></i></div>
+    <div class="url">studyvault.local</div>
+    <div>SYNC 22:41</div>
+  </div>
+  <div class="main">
+    <aside class="side">
+      <div class="brand">STUDY VAULT<small>学习仓 · 工作台</small></div>
+      <nav class="nav">
+        <a class="on" href="#"><span>[] 看板</span><span class="m">6</span></a>
+        <a href="#"><span>= 笔记</span><span class="m">218</span></a>
+        <a href="#"><span>&gt; 任务</span><span class="m">1</span></a>
+        <a href="#"><span>/ 日志</span><span class="m">·</span></a>
+        <a href="#"><span>* 统计</span><span class="m">·</span></a>
+      </nav>
+      <div class="side-foot">
+        今日专注 3h 20m<br>
+        本周 28h<br>
+        GitHub 已连接
+      </div>
+    </aside>
+    <div class="content">
+      <div class="top">
+        <div class="h">看板<small>12-02 周三</small></div>
+        <div class="search">&gt; 搜索全部笔记 / 任务...</div>
+        <div class="btn solid">+ 新建笔记</div>
+        <div class="btn">推送 2</div>
+      </div>
+      <div class="grid">
+        <div class="col">
+          <div class="sec-h">今天干了啥</div>
+          <div class="card soft">
+            <div class="t">- AI 工作台 C 档落地</div>
+            <div class="t">- 服务端 4.3 收口</div>
+            <div class="t">- GLM 审查 13 条</div>
+            <div class="t">- 双客户端 #11 跑通</div>
+          </div>
+          <div class="sec-h ghost">明天能干啥</div>
+          <div class="card soft">
+            <div class="t">- rtccall.cpp 接线</div>
+            <div class="t">- 编译跑双客户端 #11</div>
+            <div class="t">- 服务端 #9 硬化</div>
+          </div>
+          <div class="sec-h ghost">我没把握的</div>
+          <div class="card soft">
+            <div class="t">- 弹窗按钮双击守卫</div>
+            <div class="t">- 离线申请是否重新入队</div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="sec-h acc">AI 工作台</div>
+          <div class="row">
+            <div class="card" style="text-align:center;">
+              <div class="big-num">1</div><div class="kv">待审</div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="big-num">1</div><div class="kv">执行中</div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="big-num">3</div><div class="kv">已合并</div>
+            </div>
+          </div>
+          <div class="task">
+            <div class="top"><span class="id">T0003</span><span class="st">待审</span></div>
+            <div class="tk">codex: 登录页记住密码</div>
+            <div class="rp">/d/QTT/RTCCall · 22:31 · patch 已存档</div>
+            <div style="margin-top:8px;"><span class="btn solid">合并</span> <span class="btn">看补丁</span></div>
+          </div>
+          <div class="task">
+            <div class="top"><span class="id">T0004</span><span class="st run">执行中</span></div>
+            <div class="tk">glm: FriendRequestDialog 补守卫</div>
+            <div class="rp">/d/QTT/RTCCall · 22:28</div>
+          </div>
+          <div class="task" style="border-color:var(--line2);">
+            <div class="top"><span class="id">T0002</span><span class="st merged">已合并</span></div>
+            <div class="tk">note: UV 分阶段笔记</div>
+            <div class="rp">学习仓 · 21:05</div>
+          </div>
+          <div class="task" style="border-color:var(--line2);">
+            <div class="top"><span class="id">T0005</span><span class="st run">失败</span></div>
+            <div class="tk">glm: 批量重命名</div>
+            <div class="rp">学习仓 · 19:40</div>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="sec-h">最近笔记</div>
+          <div class="card" style="padding:0 12px;">
+            <div class="li"><span>FFmpeg pts wrap</span><span class="lm">10-20</span></div>
+            <div class="li"><span>QAudioSink 线程坑</span><span class="lm">09-18</span></div>
+            <div class="li"><span>epoll 边缘触发</span><span class="lm">09-12</span></div>
+            <div class="li"><span>UDP 拥塞控制</span><span class="lm">08-30</span></div>
+            <div class="li" style="border-bottom:none;"><span>WebRTC 丢包重传</span><span class="ar">&gt;</span></div>
+          </div>
+          <div class="sec-h ghost">快捷日志</div>
+          <div class="card soft">
+            <div class="m">今天干了啥...</div>
+            <div class="m" style="margin-top:8px;">明天能干啥...</div>
+            <div style="margin-top:10px;"><span class="btn solid">提交</span></div>
+          </div>
+          <div class="sec-h ghost">本周</div>
+          <div class="row">
+            <div class="card" style="text-align:center;">
+              <div class="big-num">6</div><div class="kv">笔记</div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="big-num">12</div><div class="kv">任务</div>
+            </div>
+            <div class="card" style="text-align:center;">
+              <div class="big-num">28</div><div class="kv">小时</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bar">
+        <span>● 已同步 · 上次 22:40</span>
+        <span>离线缓存 218 篇 · 冲突 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

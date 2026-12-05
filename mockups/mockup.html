@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>StudyVault PWA · 黑白像素风样式草图</title>
+<style>
+@font-face{
+  font-family:"ArkPixelLatin";
+  src:url("fonts/ark-pixel-12px-latin.woff2") format("woff2");
+  font-display:block;
+  unicode-range:U+0000-00FF;
+}
+@font-face{
+  font-family:"ArkPixel";
+  src:url("fonts/ark-pixel-12px-zh_hans.woff2") format("woff2");
+  font-display:block;
+}
+:root, body.theme-dark{
+  --page:#121212; --bg:#1b1b1b; --card:#232322;
+  --fg:#f2f2f2; --muted:#9a948a;
+  --line:#e8e4dc; --line2:#34322e; --panel:#202020;
+  --accent:#ff6a00; --accent-ink:#141414;
+}
+body.theme-light{
+  --page:#e9e4d7; --bg:#f5f2e9; --card:#fffdf6;
+  --fg:#111111; --muted:#6d675c;
+  --line:#111111; --line2:#d8d2c3; --panel:#efeadd;
+  --accent:#ff5a00; --accent-ink:#111111;
+}
+body.theme-blocky{
+  --page:#dcdcdc; --bg:#f2f2f2; --card:#ffffff;
+  --fg:#0a0a0a; --muted:#5c5c5c;
+  --line:#0a0a0a; --line2:#d4d4d4; --panel:var(--accent);
+  --accent:#ff5a00; --accent-ink:#111111;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:var(--page);}
+body{
+  font-family:"ArkPixelLatin","ArkPixel","SimSun",monospace;
+  color:var(--fg);
+  padding:36px 40px 48px;
+  -webkit-font-smoothing:none;
+  font-smooth:never;
+  image-rendering:pixelated;
+}
+.page-title{font-size:24px;letter-spacing:2px;margin-bottom:6px;color:var(--fg);}
+.page-sub{font-size:12px;color:var(--muted);margin-bottom:28px;letter-spacing:1px;}
+.stage{display:flex;gap:28px;align-items:flex-start;}
+.phone-wrap{display:flex;flex-direction:column;gap:10px;}
+.phone-label{font-size:12px;color:var(--muted);letter-spacing:2px;}
+.phone{
+  width:360px;height:760px;background:var(--bg);
+  border:1px solid var(--line2);position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.notch{
+  height:22px;flex:0 0 22px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 12px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line2);
+}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0;}
+.hd{
+  padding:14px 16px 10px;border-bottom:1px solid var(--line2);
+  display:flex;align-items:flex-end;justify-content:space-between;
+}
+.logo{font-size:24px;letter-spacing:1px;line-height:1;}
+.logo small{font-size:12px;color:var(--muted);letter-spacing:2px;}
+.hd .date{font-size:12px;color:var(--muted);}
+.body{flex:1;overflow:hidden;padding:14px 14px 0;}
+.sec{margin-bottom:16px;}
+.sec-h{
+  font-size:12px;letter-spacing:2px;background:var(--fg);color:var(--bg);
+  display:inline-block;padding:3px 6px;margin-bottom:8px;
+}
+.sec-h.ghost{background:transparent;color:var(--muted);border:none;padding-left:0;}
+.card{background:var(--card);padding:10px 12px;margin-bottom:8px;}
+.card.soft{}
+.card .t{font-size:14px;line-height:1.55;margin-bottom:6px;color:var(--fg);}
+.card .m{font-size:12px;color:var(--muted);line-height:1.6;}
+.row{display:flex;gap:8px;}
+.row>*{flex:1;}
+.big-num{font-size:30px;line-height:1;margin-bottom:4px;color:var(--accent);}
+.kv{font-size:12px;color:var(--muted);letter-spacing:1px;}
+.btn{
+  display:inline-block;border:1px solid var(--line2);padding:5px 10px;font-size:12px;
+  background:transparent;color:var(--fg);letter-spacing:1px;
+}
+.btn.solid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);}
+.btn.ghost{border-color:var(--line2);color:var(--muted);}
+.chip{
+  display:inline-block;border:1px solid var(--line2);padding:2px 6px;font-size:12px;
+  margin:0 6px 6px 0;letter-spacing:1px;color:var(--fg);
+}
+.chip.dim{border-color:var(--line2);color:var(--muted);}
+.tabs{flex:0 0 54px;border-top:1px solid var(--line2);display:flex;}
+.tab{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:12px;color:var(--muted);border-right:none;
+}
+.tab:last-child{border-right:none;}
+.tab .ic{font-size:16px;line-height:1;}
+.tab.on{background:var(--accent);color:var(--accent-ink);}
+.search{padding:8px 10px;font-size:12px;color:var(--muted);
+  margin-bottom:12px;display:flex;justify-content:space-between;background:var(--card);
+}
+.list-item{
+  border-bottom:1px solid var(--line2);padding:10px 2px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.list-item .lt{font-size:14px;line-height:1.4;color:var(--fg);}
+.list-item .lm{font-size:12px;color:var(--muted);margin-top:4px;}
+.list-item .ar{font-size:12px;color:var(--accent);}
+.editor-hd{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line2);}
+.editor-hd .back{font-size:16px;color:var(--fg);}
+.editor-hd .title{flex:1;font-size:12px;color:var(--muted);}
+.editor-body{flex:1;padding:14px;font-size:14px;line-height:1.9;color:var(--fg);}
+.editor-body .h1{font-size:20px;margin-bottom:10px;}
+.editor-body .dim{color:var(--muted);}
+.caret{display:inline-block;width:8px;height:16px;background:var(--accent);vertical-align:-2px;}
+.toolbar{flex:0 0 44px;border-top:1px solid var(--line2);display:flex;align-items:center;justify-content:space-around;font-size:13px;}
+.toolbar .t{border:1px solid var(--line2);padding:2px 7px;color:var(--fg);}
+.toolbar .t.dim{border-color:var(--line2);color:var(--muted);}
+.statusbar{
+  flex:0 0 34px;border-top:1px solid var(--line2);display:flex;align-items:center;
+  padding:0 12px;font-size:12px;color:var(--muted);justify-content:space-between;
+}
+.task-row{background:var(--card);padding:9px 10px;margin-bottom:8px;}
+.task-row .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.task-row .id{font-size:14px;color:var(--fg);}
+.task-row .st{font-size:12px;letter-spacing:1px;border:1px solid var(--accent);color:var(--accent);padding:1px 5px;}
+.task-row .st.run{border-color:var(--line2);color:var(--muted);}
+.task-row .st.merged{background:var(--fg);color:var(--bg);border-color:var(--fg);}
+.task-row .task{font-size:13px;line-height:1.5;color:var(--fg);}
+.task-row .repo{font-size:12px;color:var(--muted);margin-top:4px;}
+.log-field{background:var(--card);padding:10px;margin-bottom:12px;min-height:78px;}
+.log-field .lh{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:8px;}
+.log-field .li{font-size:13px;line-height:1.8;color:var(--fg);}
+.note{font-size:12px;color:var(--muted);line-height:1.8;letter-spacing:1px;}
+
+/* 版本 C：橙色色块版 */
+body.theme-blocky .hd{background:var(--accent);border-bottom-color:var(--line);}
+body.theme-blocky .hd .date, body.theme-blocky .hd .logo small{color:var(--accent-ink);}
+body.theme-blocky .tabs{background:var(--accent);border-top-color:var(--line2);}
+body.theme-blocky .tab{color:var(--accent-ink);border-right-color:rgba(0,0,0,.22);}
+body.theme-blocky .tab.on{background:var(--fg);color:var(--accent);}
+body.theme-blocky .editor-hd{background:var(--accent);border-bottom-color:var(--line);}
+body.theme-blocky .editor-hd .title, body.theme-blocky .editor-hd .back{color:var(--accent-ink);}
+</style>
+</head>
+<body class="theme-dark">
+<script>
+  var t = new URLSearchParams(location.search).get("theme");
+  if (t) { document.body.className = "theme-" + t; }
+</script>
+<div class="page-title">STUDY VAULT · PWA</div>
+<div class="page-sub">像素 · 手机优先　/　样式草图 v0.2</div>
+
+<div class="stage">
+
+  <!-- 01 看板 -->
+  <div class="phone-wrap">
+    <div class="phone-label">01 / 看板</div>
+    <div class="phone">
+      <div class="notch"><span>09:41</span><span>|||</span><span>100%</span></div>
+      <div class="screen">
+        <div class="hd">
+          <div class="logo">STUDY<br>VAULT<small> 学习仓</small></div>
+          <div class="date">12-02 周三</div>
+        </div>
+        <div class="body">
+          <div class="sec">
+            <div class="sec-h">今天干了啥</div>
+            <div class="card soft">
+              <div class="t">- AI 工作台 C 档落地</div>
+              <div class="t">- 服务端 4.3 收口</div>
+              <div class="t">- GLM 审查 13 条</div>
+            </div>
+          </div>
+          <div class="sec">
+            <div class="sec-h ghost">明天能干啥</div>
+            <div class="card soft">
+              <div class="t">- rtccall.cpp 接线</div>
+              <div class="t">- 编译跑双客户端 #11</div>
+            </div>
+          </div>
+          <div class="sec">
+            <div class="sec-h">AI 工作台</div>
+            <div class="row" style="margin-bottom:10px;">
+              <div class="card" style="text-align:center;margin:0;">
+                <div class="big-num">1</div><div class="kv">待审</div>
+              </div>
+              <div class="card" style="text-align:center;margin:0;">
+                <div class="big-num">0</div><div class="kv">执行中</div>
+              </div>
+              <div class="card" style="text-align:center;margin:0;">
+                <div class="big-num">3</div><div class="kv">已合并</div>
+              </div>
+            </div>
+            <div class="card" style="margin:0;">
+              <div class="m">T0003 · done</div>
+              <div class="t" style="margin-top:4px;">codex: 登录页记住密码</div>
+            </div>
+          </div>
+          <div class="sec">
+            <div class="sec-h ghost">最近更新</div>
+            <div class="card soft" style="margin:0;">
+              <div class="t">- Qt QAudioSink 线程坑</div>
+              <div class="t">- epoll 边缘触发</div>
+            </div>
+          </div>
+        </div>
+        <div class="tabs">
+          <div class="tab on"><span class="ic">[]</span>看板</div>
+          <div class="tab"><span class="ic">=</span>笔记</div>
+          <div class="tab"><span class="ic">&gt;</span>任务</div>
+          <div class="tab"><span class="ic">/</span>日志</div>
+          <div class="tab"><span class="ic">*</span>统计</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 笔记 -->
+  <div class="phone-wrap">
+    <div class="phone-label">02 / 笔记</div>
+    <div class="phone">
+      <div class="notch"><span>09:41</span><span>|||</span><span>100%</span></div>
+      <div class="screen">
+        <div class="hd">
+          <div class="logo">笔记<small> 218</small></div>
+          <div class="date">搜索</div>
+        </div>
+        <div class="body">
+          <div class="search"><span>&gt; 搜索标题 / 全文...</span><span>[*]</span></div>
+          <div style="margin-bottom:10px;">
+            <span class="chip">C++</span><span class="chip">Qt</span>
+            <span class="chip">音视频</span><span class="chip dim">算法</span>
+          </div>
+          <div class="list-item">
+            <div><div class="lt">FFmpeg pts wrap 定位</div><div class="lm">音视频 · 10-20</div></div><div class="ar">&gt;</div>
+          </div>
+          <div class="list-item">
+            <div><div class="lt">QAudioSink 线程阻塞坑</div><div class="lm">Qt · 09-18</div></div><div class="ar">&gt;</div>
+          </div>
+          <div class="list-item">
+            <div><div class="lt">epoll 边缘触发</div><div class="lm">Linux · 09-12</div></div><div class="ar">&gt;</div>
+          </div>
+          <div class="list-item">
+            <div><div class="lt">UDP 拥塞控制</div><div class="lm">C++ · 08-30</div></div><div class="ar">&gt;</div>
+          </div>
+          <div class="list-item">
+            <div><div class="lt">WebRTC 丢包重传</div><div class="lm">音视频 · 08-21</div></div><div class="ar">&gt;</div>
+          </div>
+          <div class="list-item">
+            <div><div class="lt">C++ 移动语义与 RAII</div><div class="lm">C++ · 08-14</div></div><div class="ar">&gt;</div>
+          </div>
+          <div class="list-item">
+            <div><div class="lt">Qt 信号槽 QueuedConnection</div><div class="lm">Qt · 08-02</div></div><div class="ar">&gt;</div>
+          </div>
+          <div class="list-item">
+            <div><div class="lt">TCP 粘包与帧头设计</div><div class="lm">C++ · 07-26</div></div><div class="ar">&gt;</div>
+          </div>
+          <div class="list-item">
+            <div><div class="lt">FFmpeg 时间基换算</div><div class="lm">音视频 · 07-19</div></div><div class="ar">&gt;</div>
+          </div>
+        </div>
+        <div class="tabs">
+          <div class="tab"><span class="ic">[]</span>看板</div>
+          <div class="tab on"><span class="ic">=</span>笔记</div>
+          <div class="tab"><span class="ic">&gt;</span>任务</div>
+          <div class="tab"><span class="ic">/</span>日志</div>
+          <div class="tab"><span class="ic">*</span>统计</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03 编辑 -->
+  <div class="phone-wrap">
+    <div class="phone-label">03 / 编辑</div>
+    <div class="phone">
+      <div class="notch"><span>09:41</span><span>|||</span><span>100%</span></div>
+      <div class="screen">
+        <div class="editor-hd">
+          <div class="back">&lt;</div>
+          <div class="title">音视频 / WebRTC 丢包重传</div>
+          <div class="btn solid">推送</div>
+        </div>
+        <div class="editor-body">
+          <div class="h1">WebRTC 丢包重传</div>
+          <div class="dim"># 原理</div>
+          <div>NACK / FEC / PLC 三条路。</div>
+          <div class="dim"># 实测</div>
+          <div>丢包 5% 时 NACK 恢复率 <span class="dim">[待填]</span><span class="caret"></span></div>
+          <div class="dim"># 结论</div>
+          <div>先上 NACK，再压编码码率。</div>
+        </div>
+        <div class="toolbar">
+          <span class="t">H1</span><span class="t">B</span><span class="t">.</span>
+          <span class="t">```</span><span class="t dim">链接</span><span class="t dim">图</span>
+        </div>
+        <div class="statusbar"><span>离线已缓存</span><span>待推送 · 2 处改动</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04 任务 -->
+  <div class="phone-wrap">
+    <div class="phone-label">04 / 任务</div>
+    <div class="phone">
+      <div class="notch"><span>09:41</span><span>|||</span><span>100%</span></div>
+      <div class="screen">
+        <div class="hd">
+          <div class="logo">AI 工作台<small> 任务</small></div>
+          <div class="date">5 条</div>
+        </div>
+        <div class="body">
+          <div style="margin-bottom:10px;">
+            <span class="chip">全部</span><span class="chip dim">待审</span>
+            <span class="chip dim">执行中</span><span class="chip dim">已合并</span>
+          </div>
+          <div class="task-row">
+            <div class="top"><span class="id">T0003</span><span class="st">待审</span></div>
+            <div class="task">codex: 登录页记住密码</div>
+            <div class="repo">/d/QTT/RTCCall · 22:31</div>
+            <div style="margin-top:8px;"><span class="btn solid">合并</span> <span class="btn">看补丁</span></div>
+          </div>
+          <div class="task-row">
+            <div class="top"><span class="id">T0004</span><span class="st run">执行中</span></div>
+            <div class="task">glm: 给 FriendRequestDialog 补守卫</div>
+            <div class="repo">/d/QTT/RTCCall · 22:28</div>
+          </div>
+          <div class="task-row" style="border-color:var(--line2);">
+            <div class="top"><span class="id">T0002</span><span class="st merged">已合并</span></div>
+            <div class="task">note: UV 分阶段笔记</div>
+            <div class="repo">学习仓 · 21:05</div>
+          </div>
+          <div class="task-row" style="border-color:var(--line2);">
+            <div class="top"><span class="id">T0001</span><span class="st merged">已合并</span></div>
+            <div class="task">codex: 申请记录卡片 UI</div>
+            <div class="repo">/d/QTT/RTCCall · 20:12</div>
+          </div>
+          <div class="task-row" style="border-color:var(--line2);">
+            <div class="top"><span class="id">T0005</span><span class="st run">失败</span></div>
+            <div class="task">glm: 批量重命名</div>
+            <div class="repo">学习仓 · 19:40</div>
+          </div>
+          <div class="note" style="margin-top:12px;">合并指令写回仓库，电脑端下次开机自动执行。</div>
+        </div>
+        <div class="tabs">
+          <div class="tab"><span class="ic">[]</span>看板</div>
+          <div class="tab"><span class="ic">=</span>笔记</div>
+          <div class="tab on"><span class="ic">&gt;</span>任务</div>
+          <div class="tab"><span class="ic">/</span>日志</div>
+          <div class="tab"><span class="ic">*</span>统计</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 05 日志 -->
+  <div class="phone-wrap">
+    <div class="phone-label">05 / 日志</div>
+    <div class="phone">
+      <div class="notch"><span>09:41</span><span>|||</span><span>100%</span></div>
+      <div class="screen">
+        <div class="hd">
+          <div class="logo">日志<small> 12-02</small></div>
+          <div class="date">周三</div>
+        </div>
+        <div class="body">
+          <div class="log-field">
+            <div class="lh">今天干了啥</div>
+            <div class="li">- 工作台看板接入</div>
+            <div class="li">- 双客户端 #11 跑通</div>
+            <div class="li" style="color:var(--muted);">+ 继续写...</div>
+          </div>
+          <div class="log-field">
+            <div class="lh">明天能干啥</div>
+            <div class="li">- rtccall.cpp 接线</div>
+            <div class="li" style="color:var(--muted);">+ 加一条...</div>
+          </div>
+          <div class="log-field">
+            <div class="lh">我没把握的</div>
+            <div class="li" style="color:var(--muted);">+ 记一笔...</div>
+          </div>
+          <div class="row" style="margin-bottom:10px;">
+            <div class="card" style="text-align:center;margin:0;">
+              <div class="big-num">6</div><div class="kv">本周笔记</div>
+            </div>
+            <div class="card" style="text-align:center;margin:0;">
+              <div class="big-num">12</div><div class="kv">任务</div>
+            </div>
+            <div class="card" style="text-align:center;margin:0;">
+              <div class="big-num">28</div><div class="kv">小时</div>
+            </div>
+          </div>
+          <div class="btn solid" style="width:100%;text-align:center;padding:9px;">提交到 StudyVault</div>
+          <div class="note" style="margin-top:10px;">离线也能写，联网后一键推送到每日看板。</div>
+        </div>
+        <div class="tabs">
+          <div class="tab"><span class="ic">[]</span>看板</div>
+          <div class="tab"><span class="ic">=</span>笔记</div>
+          <div class="tab"><span class="ic">&gt;</span>任务</div>
+          <div class="tab on"><span class="ic">/</span>日志</div>
+          <div class="tab"><span class="ic">*</span>统计</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

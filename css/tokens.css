@@ -1,0 +1,62 @@
+@font-face {
+  font-family: "Ark Pixel Latin";
+  src: url("../mockups/fonts/ark-pixel-12px-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0000-00FF;
+}
+
+@font-face {
+  font-family: "Ark Pixel";
+  src: url("../mockups/fonts/ark-pixel-12px-zh_hans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --page: #e9e4d7;
+  --bg: #f5f2e9;
+  --card: #fffdf6;
+  --fg: #111111;
+  --muted: #6d675c;
+  --line2: #d8d2c3;
+  --panel: #efeadd;
+  --accent: #ff5a00;
+  --accent-ink: #111111;
+
+  --line: var(--fg);
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC",
+    "HarmonyOS Sans SC", "MiSans", "Segoe UI", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
+  --sidebar-width: 224px;
+  --topbar-height: 64px;
+  --mobile-tabs-height: 60px;
+  --content-max: 1600px;
+
+  --shadow-ink: #111111;
+  --shadow: 3px 3px 0 var(--shadow-ink);
+  --shadow-press: 2px 2px 0 var(--shadow-ink);
+  --dot-ink: rgba(255, 255, 255, 0.24);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --page: #121212;
+  --bg: #1b1b1b;
+  --card: #232322;
+  --fg: #f2f2f2;
+  --muted: #9a948a;
+  --line2: #34322e;
+  --panel: #202020;
+  --accent: #ff6a00;
+  --accent-ink: #141414;
+
+  --line: var(--fg);
+  --shadow-ink: #000000;
+  --dot-ink: rgba(0, 0, 0, 0.3);
+}

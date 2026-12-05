@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" id="theme-color-meta" content="#f5f2e9">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="StudyVault 学习仓：手机优先的学习工作台。">
+  <title>看板 · StudyVault</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon.svg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    (() => {
+      try {
+        if (localStorage.getItem("studyvault.theme") === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="icon-board" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <rect x="0" y="0" width="5" height="5"></rect>
+      <rect x="7" y="0" width="5" height="5"></rect>
+      <rect x="0" y="7" width="5" height="5"></rect>
+      <rect x="7" y="7" width="5" height="5"></rect>
+    </symbol>
+    <symbol id="icon-notes" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <path fill-rule="evenodd" d="M1 0h10v12H1zM3 2h6v8H3z"></path>
+      <rect x="4" y="4" width="4" height="2"></rect>
+      <rect x="4" y="7" width="4" height="2"></rect>
+    </symbol>
+    <symbol id="icon-tasks" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <path fill-rule="evenodd" d="M0 0h12v12H0zM2 2h8v8H2z"></path>
+      <rect x="2" y="6" width="2" height="2"></rect>
+      <rect x="3" y="7" width="2" height="2"></rect>
+      <rect x="4" y="8" width="2" height="2"></rect>
+      <rect x="5" y="7" width="2" height="2"></rect>
+      <rect x="6" y="6" width="2" height="2"></rect>
+      <rect x="7" y="5" width="2" height="2"></rect>
+    </symbol>
+    <symbol id="icon-logs" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <rect x="1" y="1" width="3" height="2"></rect>
+      <rect x="5" y="1" width="6" height="2"></rect>
+      <rect x="1" y="5" width="3" height="2"></rect>
+      <rect x="5" y="5" width="6" height="2"></rect>
+      <rect x="1" y="9" width="3" height="2"></rect>
+      <rect x="5" y="9" width="6" height="2"></rect>
+    </symbol>
+    <symbol id="icon-me" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <rect x="4" y="0" width="4" height="4"></rect>
+      <rect x="2" y="6" width="8" height="6"></rect>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <rect x="5" y="1" width="2" height="10"></rect>
+      <rect x="1" y="5" width="10" height="2"></rect>
+    </symbol>
+    <symbol id="icon-back" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <rect x="3" y="3" width="2" height="2"></rect>
+      <rect x="2" y="5" width="2" height="2"></rect>
+      <rect x="3" y="7" width="2" height="2"></rect>
+      <rect x="4" y="5" width="6" height="2"></rect>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <rect x="7" y="3" width="2" height="2"></rect>
+      <rect x="8" y="5" width="2" height="2"></rect>
+      <rect x="7" y="7" width="2" height="2"></rect>
+      <rect x="1" y="5" width="8" height="2"></rect>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <path fill-rule="evenodd" d="M1 1h8v8H1zM3 3h4v4H3z"></path>
+      <rect x="8" y="8" width="2" height="2"></rect>
+      <rect x="9" y="9" width="2" height="2"></rect>
+      <rect x="10" y="10" width="2" height="2"></rect>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <path fill-rule="evenodd" d="M2 0h8v12H2zM6 2h4v8H6z"></path>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 12 12" shape-rendering="crispEdges">
+      <rect x="4" y="4" width="4" height="4"></rect>
+      <rect x="5" y="0" width="2" height="2"></rect>
+      <rect x="5" y="10" width="2" height="2"></rect>
+      <rect x="0" y="5" width="2" height="2"></rect>
+      <rect x="10" y="5" width="2" height="2"></rect>
+      <rect x="1" y="1" width="2" height="2"></rect>
+      <rect x="9" y="1" width="2" height="2"></rect>
+      <rect x="1" y="9" width="2" height="2"></rect>
+      <rect x="9" y="9" width="2" height="2"></rect>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="主导航">
+      <a class="brand" href="#dashboard" data-go="dashboard" aria-label="StudyVault 看板">
+        <span class="brand-mark" aria-hidden="true">SV</span>
+        <span class="brand-copy">
+          <strong>STUDY<br>VAULT</strong>
+          <small>学习仓 · 工作台</small>
+        </span>
+      </a>
+
+      <nav class="side-nav" aria-label="页面">
+        <button class="nav-item is-active" type="button" data-nav="dashboard" aria-current="page">
+          <span class="nav-label"><svg class="icon" aria-hidden="true"><use href="#icon-board"></use></svg>看板</span>
+          <span class="nav-count" data-count="dashboard">6</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="notes">
+          <span class="nav-label"><svg class="icon" aria-hidden="true"><use href="#icon-notes"></use></svg>笔记</span>
+          <span class="nav-count" data-count="notes">218</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="tasks">
+          <span class="nav-label"><svg class="icon" aria-hidden="true"><use href="#icon-tasks"></use></svg>任务</span>
+          <span class="nav-count" data-count="tasks">5</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="logs">
+          <span class="nav-label"><svg class="icon" aria-hidden="true"><use href="#icon-logs"></use></svg>日志</span>
+          <span class="nav-count" data-count="logs">今日</span>
+        </button>
+        <button class="nav-item" type="button" data-nav="profile">
+          <span class="nav-label"><svg class="icon" aria-hidden="true"><use href="#icon-me"></use></svg>我的</span>
+          <span class="nav-count">V2</span>
+        </button>
+      </nav>
+
+      <div class="side-foot">
+        <p class="side-stat"><span class="sync-dot" aria-hidden="true"></span>已同步 · <span id="side-sync-time">22:40</span></p>
+        <p>今日专注 3h 20m</p>
+        <p>本周 28h</p>
+        <p>GitHub 已连接</p>
+        <p class="app-version">v42 · 2026-12-05</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <a class="mobile-brand" href="#dashboard" data-go="dashboard" aria-label="返回看板">SV</a>
+        <div class="page-heading">
+          <h1 id="page-title">看板</h1>
+          <span id="page-meta">12-02 周三</span>
+        </div>
+        <span class="topbar-spacer" aria-hidden="true"></span>
+        <span class="topbar-sync"><span class="sync-dot" aria-hidden="true"></span>已同步</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" data-theme-toggle aria-label="切换为深色模式">
+          <svg class="icon" aria-hidden="true"><use data-theme-icon href="#icon-moon"></use></svg>
+          <span class="theme-label" data-theme-label>深色</span>
+        </button>
+      </header>
+
+      <div class="update-banner" id="update-banner" role="status" aria-live="polite" hidden>
+        <button class="update-banner-button" id="update-banner-reload" type="button">新版本已就绪 · 点击刷新</button>
+      </div>
+
+      <main class="main-content" id="main-content">
+        <section class="page" id="page-dashboard" data-page="dashboard">
+          <div class="board-grid">
+            <div class="board-col board-col-summary">
+              <section class="block" aria-labelledby="heading-today">
+                <div class="section-head">
+                  <h2 class="section-title" id="heading-today">今天干了啥</h2>
+                  <span class="section-meta" id="today-count">3 条</span>
+                </div>
+                <div class="card">
+                  <ul class="data-list" id="today-list"></ul>
+                </div>
+              </section>
+
+              <section class="block" aria-labelledby="heading-tomorrow">
+                <div class="section-head">
+                  <h2 class="section-title section-title-ghost" id="heading-tomorrow">明天能干啥</h2>
+                  <span class="section-meta" id="tomorrow-count">2 条</span>
+                </div>
+                <div class="card">
+                  <ul class="data-list" id="tomorrow-list"></ul>
+                </div>
+              </section>
+
+              <section class="block" aria-labelledby="heading-unsure">
+                <div class="section-head">
+                  <h2 class="section-title section-title-ghost" id="heading-unsure">我没把握的</h2>
+                  <span class="section-meta" id="unsure-count">2 条</span>
+                </div>
+                <div class="card">
+                  <ul class="data-list" id="unsure-list"></ul>
+                </div>
+              </section>
+
+              <section class="block quick-log-block" aria-labelledby="heading-quick-log">
+                <div class="section-head">
+                  <h2 class="section-title section-title-ghost" id="heading-quick-log">快捷日志</h2>
+                  <button class="text-button" type="button" data-nav="logs">打开日志 →</button>
+                </div>
+                <div class="card quick-log-card">
+                  <span class="quick-log-date" id="quick-log-date">12-02 周三</span>
+                  <ul class="quick-log-list" id="quick-log-list"></ul>
+                  <button class="btn btn-primary quick-log-action" type="button" data-nav="logs">补记今天</button>
+                </div>
+              </section>
+            </div>
+
+            <div class="board-col board-col-tasks">
+              <section class="block" aria-labelledby="heading-ai">
+                <div class="section-head">
+                  <h2 class="section-title" id="heading-ai">AI 工作台</h2>
+                  <button class="text-button" type="button" data-nav="tasks">全部任务 →</button>
+                </div>
+                <div class="metric-grid" id="ai-metrics"></div>
+                <div class="mini-task-stack" id="ai-tasks"></div>
+              </section>
+
+              <section class="block token-block token-block-mobile" aria-labelledby="heading-token-mobile">
+                <div class="section-head">
+                  <h2 class="section-title section-title-ghost" id="heading-token-mobile">Token 用量</h2>
+                  <span class="section-meta" data-token-meta>今日 · mock</span>
+                </div>
+                <div class="card token-card">
+                  <div data-mount="token-usage"></div>
+                  <p class="token-note" data-token-note>缓存另计 · 主数字仅算真实输入+输出</p>
+                </div>
+              </section>
+            </div>
+
+            <div class="board-col board-col-meta">
+              <section class="block" aria-labelledby="heading-recent">
+                <div class="section-head">
+                  <h2 class="section-title" id="heading-recent">最近更新</h2>
+                  <button class="text-button" type="button" data-nav="notes">全部笔记 →</button>
+                </div>
+                <div class="card recent-card">
+                  <div class="recent-list" id="recent-list"></div>
+                </div>
+              </section>
+
+              <section class="block" aria-labelledby="heading-week">
+                <div class="section-head">
+                  <h2 class="section-title section-title-ghost" id="heading-week">本周</h2>
+                  <span class="section-meta">离线缓存</span>
+                </div>
+                <div class="metric-grid" id="week-metrics-dashboard"></div>
+              </section>
+
+              <section class="block token-block token-block-desktop" aria-labelledby="heading-token-desktop">
+                <div class="section-head">
+                  <h2 class="section-title section-title-ghost" id="heading-token-desktop">Token 用量</h2>
+                  <span class="section-meta" data-token-meta>今日 · mock</span>
+                </div>
+                <div class="card token-card">
+                  <div data-mount="token-usage"></div>
+                  <p class="token-note" data-token-note>缓存另计 · 主数字仅算真实输入+输出</p>
+                </div>
+              </section>
+            </div>
+          </div>
+
+          <div class="sync-strip">
+            <span><span class="sync-dot" aria-hidden="true"></span>已同步 · 上次 <span id="last-sync-time">22:40</span></span>
+            <span>离线缓存 218 篇 · 冲突 0</span>
+          </div>
+        </section>
+
+        <section class="page page-narrow" id="page-notes" data-page="notes" hidden>
+          <div class="section-head">
+            <h2 class="section-title">笔记库</h2>
+            <span class="head-right">
+              <span class="section-meta"><span id="notes-count">218</span> 篇 · 离线可用</span>
+              <button class="btn btn-primary btn-small" type="button" data-action="new-note">
+                <svg class="icon" aria-hidden="true"><use href="#icon-plus"></use></svg>新建
+              </button>
+            </span>
+          </div>
+
+          <label class="search-bar" for="notes-search">
+            <svg class="icon" aria-hidden="true"><use href="#icon-search"></use></svg>
+            <input id="notes-search" type="search" placeholder="搜索标题 / 分类 / 全文..." autocomplete="off">
+            <span class="search-hint" aria-hidden="true">全文</span>
+          </label>
+
+          <div class="chip-row" id="note-filters" role="group" aria-label="按分类筛选笔记"></div>
+          <p class="result-meta" id="notes-result-meta" aria-live="polite"></p>
+          <div class="note-list" id="notes-list"></div>
+        </section>
+
+        <section class="page page-narrow" id="page-tasks" data-page="tasks" hidden>
+          <div class="section-head">
+            <h2 class="section-title">AI 工作台 · 任务</h2>
+            <span class="section-meta" id="task-count">5 条</span>
+          </div>
+
+          <div class="chip-row" id="task-filters" role="group" aria-label="按任务状态筛选"></div>
+          <p class="result-meta" id="task-result-meta" aria-live="polite"></p>
+          <div class="task-list" id="task-list"></div>
+          <p class="page-note">合并与看补丁按钮在第一阶段仅展示交互，不执行写仓库操作。</p>
+        </section>
+
+        <section class="page" id="page-logs" data-page="logs" hidden>
+          <section class="block capability-block" aria-labelledby="heading-capability">
+            <div class="section-head">
+              <h2 class="section-title" id="heading-capability">能力分发</h2>
+              <span class="section-meta">主脑路由图</span>
+            </div>
+            <div class="card cap-tree">
+              <img id="cap-map" class="cap-image" src="icons/capability-map-light.svg" alt="能力分发思维导图：主脑按任务分配 Claude、Codex/WorkBuddy、GLM、子 Agent 和宝哥">
+            </div>
+            <div class="cap-mobile">
+              <div class="cap-m-card"><h4>Claude 主脑</h4><ul>
+                <li>定位：拆解 / 架构 / 验收，拍板前最后一道关</li>
+                <li>适合：架构选型、跨模块设计、读源码、长上下文推理</li>
+                <li>不适合：无脑批量、纯样式、碎活</li>
+                <li>成本：主 token 最贵；输出方案 / 判据 / 结论</li>
+              </ul></div>
+              <div class="cap-m-card"><h4>Codex</h4><ul>
+                <li>定位：多文件实现 + 命令执行，第一副主力</li>
+                <li>适合：功能实现、跨文件改动、批量重构、跑测试修 bug</li>
+                <li>不适合：架构决策、音视频核心、关键 bug 定位</li>
+                <li>形态：独立 worktree → patch；默认 20 分钟</li>
+              </ul></div>
+              <div class="cap-m-card"><h4>WorkBuddy</h4><ul>
+                <li>定位：多模型积分池，第二副主力，与 Codex 互换</li>
+                <li>glm-5.3 代码 / kimi-k3 长文 / deepseek-v4.1 终端 / glm-5v-turbo 视觉</li>
+                <li>适合：整块任务、免费额度、按任务换模型</li>
+                <li>限制：基础输入约 78k；积分耗尽切另一副主力</li>
+              </ul></div>
+              <div class="cap-m-card"><h4>GLM</h4><ul>
+                <li>定位：异源第二意见 + 小 UI，交叉审查位</li>
+                <li>适合：≤2 文件 UI / QSS / 布局、代码审查、文档</li>
+                <li>不适合：长任务、复杂交互、核心逻辑</li>
+                <li>成本：便宜；30 分钟易超时；结论先核验</li>
+              </ul></div>
+              <div class="cap-m-card"><h4>子 Agent</h4><ul>
+                <li>定位：隔离上下文的侦察兵，不污染主线</li>
+                <li>Explore 搜代码 / Plan 拆步骤 / general-purpose 杂活 / fork 继承现场</li>
+                <li>适合：搜索、调研、并行探索、读文档</li>
+                <li>输出：只回结论与路径，不回灌过程</li>
+              </ul></div>
+              <div class="cap-m-card"><h4>宝哥</h4><ul>
+                <li>定位：护城河，绝不外派的人类把关人</li>
+                <li>适合：音视频核心、关键 bug、架构拍板、安全</li>
+                <li>不适合：批量碎活</li>
+                <li>输出：可观测现象 + 数字化的验收结论</li>
+              </ul></div>
+              <div class="cap-details">
+                <div class="cap-detail"><h4>能力矩阵</h4>
+                  <div class="cap-line"><b>Claude 主脑</b><span>架构 / 长上下文 / 源码 / 验收</span><em>贵，少批量</em></div>
+                  <div class="cap-line"><b>Codex</b><span>多文件 / 命令 / 测试 / 重构</span><em>与主脑同源</em></div>
+                  <div class="cap-line"><b>WorkBuddy</b><span>模型池 / 整块任务</span><em>免费额度 · 78k</em></div>
+                  <div class="cap-line"><b>GLM</b><span>小 UI / 单文件 / 审查</span><em>长任务易超时</em></div>
+                  <div class="cap-line"><b>子 Agent</b><span>搜索 / 计划 / 隔离上下文</span><em>只回结论</em></div>
+                  <div class="cap-line"><b>宝哥</b><span>音视频核心 / 关键 bug / 安全</span><em>绝不派</em></div>
+                </div>
+                <div class="cap-detail"><h4>WorkBuddy 模型</h4>
+                  <div class="cap-line"><b>glm-5.3</b><span>代码实现、整块任务</span><em>默认</em></div>
+                  <div class="cap-line"><b>kimi-k3</b><span>长上下文、大 diff</span><em>长文优先</em></div>
+                  <div class="cap-line"><b>deepseek-v4.1</b><span>终端命令、跑测试</span><em>命令优先</em></div>
+                  <div class="cap-line"><b>glm-5v-turbo</b><span>视觉 / UI / 截图</span><em>视觉优先</em></div>
+                </div>
+                <div class="cap-detail"><h4>典型路由</h4>
+                  <div class="cap-line"><b>单文件样式 / QSS</b><span>GLM</span><em>≤2 文件</em></div>
+                  <div class="cap-line"><b>2–3 文件实现</b><span>Codex / WorkBuddy</span><em>副主力互换</em></div>
+                  <div class="cap-line"><b>大文档 / 大 diff</b><span>WorkBuddy · kimi-k3</span><em>长上下文</em></div>
+                  <div class="cap-line"><b>架构 / 核心 / 音视频</b><span>主脑或宝哥</span><em>不派</em></div>
+                  <div class="cap-line"><b>搜索 / 资料</b><span>子 Agent</span><em>不阻塞</em></div>
+                </div>
+                <div class="cap-detail"><h4>失败与边界</h4>
+                  <div class="cap-line"><b>超时</b><span>先捞 /tmp/tmp.*/src</span><em>再决定重派</em></div>
+                  <div class="cap-line"><b>审查结论</b><span>当假设，先核验</span><em>不自动采纳</em></div>
+                  <div class="cap-line"><b>额度 / 节点</b><span>换另一副主力</span><em>Codex ↔ WorkBuddy</em></div>
+                  <div class="cap-line"><b>红线</b><span>停，交宝哥</span><em>绝不派</em></div>
+                </div>
+              </div>
+              <a class="cap-zoom-mobile" href="icons/capability-map-light.svg" target="_blank" rel="noopener">查看导图原图 ↗</a>
+            </div>
+          </section>
+
+          <div class="log-layout">
+            <form class="log-form" id="log-form" novalidate>
+              <div class="section-head">
+                <h2 class="section-title">今日日志</h2>
+                <span class="section-meta" id="log-date">12-02 周三</span>
+              </div>
+
+              <div class="log-field">
+                <label for="log-today">
+                  <span>今天干了啥</span>
+                  <small>记录已完成、已验证的内容</small>
+                </label>
+                <textarea id="log-today" name="today" rows="5" placeholder="- 今天完成了什么？"></textarea>
+              </div>
+
+              <div class="log-field">
+                <label for="log-tomorrow">
+                  <span>明天能干啥</span>
+                  <small>只写下一步能直接执行的动作</small>
+                </label>
+                <textarea id="log-tomorrow" name="tomorrow" rows="5" placeholder="- 明天第一件事是什么？"></textarea>
+              </div>
+
+              <div class="log-field">
+                <label for="log-unsure">
+                  <span>我没把握的</span>
+                  <small>把风险和执行条件写清楚</small>
+                </label>
+                <textarea id="log-unsure" name="unsure" rows="4" placeholder="- 哪一步还不确定？"></textarea>
+              </div>
+
+              <div class="log-actions">
+                <div class="log-status-stack">
+                  <span class="log-save-state" id="log-save-state">尚未保存 · 草稿仅在本机</span>
+                  <span class="log-sync-state" id="log-sync-state">GitHub 未同步</span>
+                </div>
+                <button class="btn btn-primary btn-submit" type="submit">提交到 StudyVault</button>
+              </div>
+              <p class="page-note">本机先存 localStorage；配置 GitHub 后同步到私有数据仓 data/logs/。</p>
+            </form>
+
+            <aside class="log-side" aria-label="日志概览">
+              <section class="block" aria-labelledby="heading-pomodoro">
+                <div class="section-head">
+                  <h2 class="section-title" id="heading-pomodoro">番茄钟</h2>
+                  <span class="section-meta">专注 25/45 分 · 完成闹铃</span>
+                </div>
+                <div class="card pomodoro-card">
+                  <span class="pomodoro-state" id="pomodoro-state">专注 45 分 · 待开始</span>
+                  <span class="pomodoro-time" id="pomodoro-time">45:00</span>
+                  <div class="pomodoro-duration" role="group" aria-label="选择专注时长">
+                    <button class="btn pomodoro-option" type="button" data-pomodoro-minutes="25" aria-pressed="false">25 分</button>
+                    <button class="btn pomodoro-option is-active" type="button" data-pomodoro-minutes="45" aria-pressed="true">45 分</button>
+                  </div>
+                  <div class="pomodoro-actions">
+                    <button class="btn btn-primary" id="pomodoro-toggle" type="button">开始</button>
+                    <button class="btn pomodoro-end" id="pomodoro-end" type="button" hidden>提前结束</button>
+                    <button class="btn" id="pomodoro-reset" type="button">重置</button>
+                  </div>
+                  <button class="btn pomodoro-test" id="pomodoro-test" type="button">测试提醒</button>
+                  <div class="pomodoro-notify">
+                    <span class="pomodoro-notify-state" id="pomodoro-notify-status">系统通知未开启</span>
+                    <button class="btn pomodoro-notify-btn" id="pomodoro-notify" type="button" hidden>开启通知</button>
+                  </div>
+                  <div class="metric-grid metric-grid-2 pomodoro-stats">
+                    <div class="metric">
+                      <span class="metric-value" id="pomodoro-today">0</span>
+                      <span class="metric-label">今日学习 · 分钟</span>
+                    </div>
+                    <div class="metric">
+                      <span class="metric-value" id="pomodoro-week">0</span>
+                      <span class="metric-label">本周学习 · 小时</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="block" aria-labelledby="heading-study-sessions">
+                <div class="section-head">
+                  <h2 class="section-title section-title-ghost" id="heading-study-sessions">学习记录</h2>
+                  <span class="section-meta" id="study-session-count">最近 20 条</span>
+                </div>
+                <div class="card study-session-card">
+                  <ul class="study-session-list" id="study-session-list" aria-live="polite">
+                    <li class="study-session-empty">暂无真实时间段记录</li>
+                  </ul>
+                </div>
+              </section>
+
+              <section class="block" aria-labelledby="heading-log-goal">
+                <div class="section-head">
+                  <h2 class="section-title section-title-ghost" id="heading-log-goal">今日目标</h2>
+                  <span class="section-meta" data-study-streak>连续 0 天</span>
+                </div>
+                <div class="card study-goal-card">
+                  <div class="study-goal-top">
+                    <span class="study-goal-progress"><strong data-study-goal-progress>0/180</strong> 分钟</span>
+                    <label class="study-goal-field" for="study-goal-logs">
+                      <span>每日目标</span>
+                      <input id="study-goal-logs" data-study-goal-input type="number" min="1" max="1440" step="10" inputmode="numeric" aria-label="每日学习目标分钟数">
+                    </label>
+                  </div>
+                  <span class="bar-track study-goal-bar" role="progressbar" aria-label="今日学习目标进度" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0">
+                    <span class="bar-fill" data-study-goal-bar style="width:0%"></span>
+                  </span>
+                </div>
+              </section>
+
+              <div class="section-head">
+                <h2 class="section-title section-title-ghost">本周</h2>
+              </div>
+              <div class="metric-grid" id="week-metrics-logs"></div>
+              <div class="card helper-card">
+                <h3>写法约定</h3>
+                <ul class="plain-list">
+                  <li>事实放“今天”，不写感受。</li>
+                  <li>“明天”只保留可执行项。</li>
+                  <li>没把握的必须写清验证方式。</li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page page-narrow page-profile" id="page-profile" data-page="profile" hidden>
+          <div class="card profile-head">
+            <span class="avatar" aria-hidden="true">SV</span>
+            <div class="profile-id">
+              <strong id="profile-name">宝哥</strong>
+              <span id="profile-role">C++ / Qt 客户端 · 音视频方向</span>
+            </div>
+          </div>
+
+          <section class="block" aria-labelledby="heading-profile-stats">
+            <div class="section-head">
+              <h2 class="section-title" id="heading-profile-stats">统计</h2>
+              <span class="section-meta">累计 · mock</span>
+            </div>
+            <div class="metric-grid metric-grid-profile" id="profile-metrics"></div>
+          </section>
+
+          <section class="block" aria-labelledby="heading-profile-goal">
+            <div class="section-head">
+              <h2 class="section-title" id="heading-profile-goal">学习目标</h2>
+              <span class="section-meta" data-study-streak>连续 0 天</span>
+            </div>
+            <div class="card study-goal-card">
+              <div class="study-goal-top">
+                <span class="study-goal-progress"><strong data-study-goal-progress>0/180</strong> 分钟</span>
+                <label class="study-goal-field" for="study-goal-profile">
+                  <span>每日目标</span>
+                  <input id="study-goal-profile" data-study-goal-input type="number" min="1" max="1440" step="10" inputmode="numeric" aria-label="每日学习目标分钟数">
+                </label>
+              </div>
+              <span class="bar-track study-goal-bar" role="progressbar" aria-label="今日学习目标进度" aria-valuemin="0" aria-valuemax="180" aria-valuenow="0">
+                <span class="bar-fill" data-study-goal-bar style="width:0%"></span>
+              </span>
+            </div>
+          </section>
+
+          <section class="block" aria-labelledby="heading-profile-week">
+            <div class="section-head">
+              <h2 class="section-title section-title-ghost" id="heading-profile-week">最近 14 天</h2>
+              <span class="section-meta">今天高亮</span>
+            </div>
+            <div class="card week-bars-card">
+              <div data-mount="study-week-bars"></div>
+            </div>
+          </section>
+
+          <section class="block" aria-labelledby="heading-profile-calendar">
+            <div class="section-head">
+              <h2 class="section-title section-title-ghost" id="heading-profile-calendar">学习月历</h2>
+              <span class="section-meta" id="study-month-total">本月合计 0 分钟</span>
+            </div>
+            <div class="card calendar-card">
+              <div class="calendar-head">
+                <button class="btn btn-small" id="study-month-prev" type="button" aria-label="上个月">« 上月</button>
+                <span class="calendar-label" id="study-month-label">本月</span>
+                <button class="btn btn-small" id="study-month-next" type="button" aria-label="下个月">下月 »</button>
+              </div>
+              <div class="calendar-grid" id="study-calendar"></div>
+            </div>
+          </section>
+
+          <section class="block" aria-labelledby="heading-profile-skills">
+            <div class="section-head">
+              <h2 class="section-title section-title-ghost" id="heading-profile-skills">技能树</h2>
+              <span class="section-meta">自评进度</span>
+            </div>
+            <div class="card skill-list" id="skill-list"></div>
+          </section>
+
+          <section class="block" aria-labelledby="heading-profile-token">
+            <div class="section-head">
+              <h2 class="section-title" id="heading-profile-token">Token 用量</h2>
+              <span class="section-meta" data-token-meta>今日 · mock</span>
+            </div>
+            <div class="card token-card">
+              <div data-mount="token-usage"></div>
+              <p class="token-note" data-token-note>缓存另计 · 主数字仅算真实输入+输出</p>
+            </div>
+          </section>
+
+          <section class="block" aria-labelledby="heading-profile-settings">
+            <div class="section-head">
+              <h2 class="section-title section-title-ghost" id="heading-profile-settings">设置</h2>
+              <span class="section-meta">本机</span>
+            </div>
+            <div class="card settings-list">
+              <div class="setting-row">
+                <span>数据来源</span>
+                <span class="setting-value" id="profile-data-source">示例 · 最近刷新 --</span>
+              </div>
+              <div class="setting-row">
+                <span>主题</span>
+                <button class="btn btn-small" type="button" data-theme-toggle>
+                  <svg class="icon" aria-hidden="true"><use data-theme-icon href="#icon-moon"></use></svg>
+                  <span data-theme-label>深色</span>
+                </button>
+              </div>
+              <div class="setting-row">
+                <span>GitHub</span>
+                <span class="setting-value"><span class="sync-dot" aria-hidden="true"></span><span id="profile-github">已连接 · StudyVault / StudyVault</span></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="block" aria-labelledby="heading-profile-github">
+            <div class="section-head">
+              <h2 class="section-title section-title-ghost" id="heading-profile-github">GitHub 同步</h2>
+              <span class="section-meta" id="gh-mode">自动发布关 · 手动写回</span>
+            </div>
+            <div class="card gh-card">
+              <div class="gh-field">
+                <label for="gh-token"><span>PAT</span><small>仅存本机 · 不上传</small></label>
+                <input id="gh-token" type="password" autocomplete="off" spellcheck="false" placeholder="ghp_ / github_pat_…">
+              </div>
+              <div class="gh-field">
+                <label for="gh-repo"><span>数据仓</span><small>owner / repo</small></label>
+                <input id="gh-repo" type="text" autocomplete="off" spellcheck="false" placeholder="zjbnp6666/studyvault-data">
+              </div>
+              <div class="gh-field">
+                <label for="gh-note-repo"><span>笔记仓</span><small>owner / repo · Contents 读写</small></label>
+                <input id="gh-note-repo" type="text" autocomplete="off" spellcheck="false" placeholder="zjbnp6666/bao-study">
+              </div>
+              <label class="gh-toggle" for="gh-write">
+                <span class="gh-toggle-copy">
+                  <strong>自动发布学习时长</strong>
+                  <small>需 Contents 读写 · 仅写 study.json</small>
+                </span>
+                <span class="gh-switch">
+                  <input id="gh-write" type="checkbox">
+                  <span class="gh-switch-track" aria-hidden="true"></span>
+                </span>
+              </label>
+              <div class="gh-actions">
+                <button class="btn gh-save" id="gh-refresh" type="button">刷新数据</button>
+                <button class="btn btn-primary gh-save" id="gh-save" type="button">保存并同步</button>
+              </div>
+              <p class="gh-status" id="gh-status" aria-live="polite">未连接 · 使用本地 / 示例数据</p>
+              <p class="gh-status gh-write-status" id="gh-write-status" aria-live="polite">最近写回 · 暂无</p>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <section class="editor-overlay" id="page-editor" data-page="editor" hidden aria-label="编辑笔记">
+    <header class="editor-topbar">
+      <button class="btn-back" type="button" data-go="notes">
+        <svg class="icon" aria-hidden="true"><use href="#icon-back"></use></svg>返回笔记
+      </button>
+      <div class="editor-topbar-title">
+        <h1>编辑笔记</h1>
+        <span id="editor-note-meta">音视频 / 草稿</span>
+      </div>
+      <span class="editor-save-state" id="editor-save-state">离线已缓存</span>
+    </header>
+
+    <div class="editor-scroll">
+      <article class="editor-card" aria-label="Markdown 笔记编辑器">
+        <label class="visually-hidden" for="editor-title">笔记标题</label>
+        <input class="editor-title" id="editor-title" type="text" value="WebRTC 丢包重传" placeholder="笔记标题" autocomplete="off">
+
+        <div class="editor-meta-row">
+          <label class="select-field" for="editor-category">
+            <span>分类</span>
+            <select id="editor-category"></select>
+          </label>
+        </div>
+
+        <div class="editor-toolbar" role="toolbar" aria-label="Markdown 工具栏">
+          <button class="tool-button" type="button" data-md-action="heading" title="插入一级标题" aria-label="插入一级标题">H1</button>
+          <button class="tool-button" type="button" data-md-action="bold" title="加粗" aria-label="加粗"><strong>B</strong></button>
+          <button class="tool-button" type="button" data-md-action="italic" title="斜体" aria-label="斜体"><em>I</em></button>
+          <button class="tool-button" type="button" data-md-action="list" title="无序列表" aria-label="无序列表">-</button>
+          <button class="tool-button" type="button" data-md-action="code" title="行内代码" aria-label="行内代码">&lt;/&gt;</button>
+          <button class="tool-button" type="button" data-md-action="quote" title="引用" aria-label="引用">&gt;</button>
+          <button class="tool-button tool-button-wide" type="button" data-md-action="link" title="插入链接" aria-label="插入链接">链接</button>
+          <span class="toolbar-hint">Markdown</span>
+        </div>
+
+        <label class="visually-hidden" for="editor-body">Markdown 正文</label>
+        <textarea class="editor-body" id="editor-body" spellcheck="false" placeholder="# 先写现象&#10;# 再写结论&#10;# 最后写验证方式"></textarea>
+
+        <div class="editor-footer">
+          <span class="editor-status" id="editor-status">离线已缓存 · 待推送 2 处改动</span>
+          <button class="btn btn-primary" id="editor-push" type="button">推送</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <nav class="mobile-tabs" aria-label="底部导航">
+    <button class="mobile-tab is-active" type="button" data-nav="dashboard" aria-current="page">
+      <svg class="icon" aria-hidden="true"><use href="#icon-board"></use></svg>
+      <span>看板</span>
+    </button>
+    <button class="mobile-tab" type="button" data-nav="notes">
+      <svg class="icon" aria-hidden="true"><use href="#icon-notes"></use></svg>
+      <span>笔记</span>
+    </button>
+    <button class="mobile-tab" type="button" data-nav="tasks">
+      <svg class="icon" aria-hidden="true"><use href="#icon-tasks"></use></svg>
+      <span>任务</span>
+    </button>
+    <button class="mobile-tab" type="button" data-nav="logs">
+      <svg class="icon" aria-hidden="true"><use href="#icon-logs"></use></svg>
+      <span>日志</span>
+    </button>
+    <button class="mobile-tab" type="button" data-nav="profile">
+      <svg class="icon" aria-hidden="true"><use href="#icon-me"></use></svg>
+      <span>我的</span>
+    </button>
+  </nav>
+
+  <div class="pomodoro-modal" id="pomodoro-modal" role="dialog" aria-modal="true" aria-labelledby="pomodoro-modal-title" hidden>
+    <div class="pomodoro-modal-card">
+      <button class="pomodoro-modal-close" id="pomodoro-modal-close" type="button" aria-label="关闭提醒">
+        <svg class="icon" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M2 2h2v2H2zM8 2h2v2H8zM4 4h2v2H4zM6 4h2v2H6zM6 6h2v2H6zM4 6h2v2H4zM2 8h2v2H2zM8 8h2v2H8z"></path>
+        </svg>
+      </button>
+      <h2 class="pomodoro-modal-title" id="pomodoro-modal-title">专注完成 +45 分钟</h2>
+      <p class="pomodoro-modal-copy">关闭提醒不会停止闹铃；点「重置」才会停止并清掉标题闪烁和通知。</p>
+      <p class="pomodoro-modal-hint" id="pomodoro-modal-hint" hidden>系统通知未开启，后台可能看不到</p>
+      <button class="btn pomodoro-sound-enable" id="pomodoro-sound-enable" type="button" hidden>启用声音</button>
+      <button class="btn btn-primary" id="pomodoro-modal-reset" type="button">重置</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/mock.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/github.js" defer></script>
+  <script src="js/study.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script>
+    (() => {
+      const img = document.getElementById("cap-map");
+      if (!img) return;
+      const update = () => {
+        const dark = document.documentElement.dataset.theme === "dark";
+        img.src = dark ? "icons/capability-map-dark.svg" : "icons/capability-map-light.svg";
+      };
+      update();
+      new MutationObserver(update).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"]
+      });
+    })();
+  </script>
+</body>
+</html>
